@@ -1,0 +1,2242 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Élise Moreau — Artiste</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================
+   VARIABLES & RESET
+============================================ */
+:root {
+  --white: #ffffff;
+  --off-white: #f9f8f6;
+  --light-gray: #f2f1ef;
+  --mid-gray: #c8c4be;
+  --dark-gray: #6b6560;
+  --ink: #1a1815;
+  --blue-light: #dce8f0;
+  --blue-nav: rgba(220, 232, 240, 0.97);
+  --accent: #8b7355;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Montserrat', sans-serif;
+  --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--font-sans);
+  background: var(--white);
+  color: var(--ink);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+/* ============================================
+   SCROLLBAR
+============================================ */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--off-white); }
+::-webkit-scrollbar-thumb { background: var(--mid-gray); }
+
+/* ============================================
+   HEADER & NAVIGATION
+============================================ */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 0 48px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background var(--transition), box-shadow var(--transition);
+}
+header.scrolled {
+  background: rgba(255,255,255,0.96);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.07);
+  backdrop-filter: blur(8px);
+}
+
+.logo {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.logo span { font-weight: 300; font-style: italic; }
+
+/* Top centered nav */
+.nav-center {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 36px;
+  align-items: center;
+}
+.nav-center a {
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink);
+  transition: color var(--transition);
+  position: relative;
+  padding-bottom: 2px;
+}
+.nav-center a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--ink);
+  transition: width var(--transition);
+}
+.nav-center a:hover::after { width: 100%; }
+.nav-center a:hover { color: var(--accent); }
+
+/* Right side controls */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.nav-right .cart-btn {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.cart-count {
+  width: 18px;
+  height: 18px;
+  background: var(--ink);
+  color: var(--white);
+  border-radius: 50%;
+  font-size: 0.55rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+}
+
+/* Burger */
+.burger {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 4px;
+  cursor: pointer;
+}
+.burger span {
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: var(--ink);
+  transition: all var(--transition);
+}
+
+/* ============================================
+   FULLSCREEN MENU OVERLAY (light blue)
+============================================ */
+/* dim backdrop right third */
+.menu-backdrop {
+  display: none;
+}
+
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--blue-nav);
+  z-index: 2000;
+  display: flex;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+.menu-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+/* dim the right third */
+.menu-overlay::after {
+  display: none;
+}
+.menu-overlay-inner {
+  display: flex;
+  width: 100%;
+  padding: 80px 80px 60px;
+  gap: 80px;
+}
+.menu-close {
+  position: absolute;
+  top: 32px;
+  right: 48px;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  color: var(--ink);
+}
+.menu-left {
+  flex: 0 0 380px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.menu-main-links {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.menu-main-links a {
+  font-family: var(--font-serif);
+  font-size: 3.5rem;
+  font-weight: 300;
+  line-height: 1.15;
+  color: var(--ink);
+  transition: color var(--transition), letter-spacing var(--transition);
+  letter-spacing: 0.02em;
+}
+.menu-main-links a:hover {
+  color: var(--accent);
+  letter-spacing: 0.06em;
+}
+.menu-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 40px;
+  padding-bottom: 20px;
+}
+.menu-sub {
+  display: flex;
+  gap: 60px;
+}
+.menu-sub-col h4 {
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--dark-gray);
+  margin-bottom: 16px;
+}
+.menu-sub-col a {
+  display: block;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+  margin-bottom: 10px;
+  transition: color var(--transition);
+}
+.menu-sub-col a:hover { color: var(--accent); }
+.menu-bottom {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+.menu-social a {
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dark-gray);
+  margin-right: 20px;
+}
+
+/* ============================================
+   HERO SECTION
+============================================ */
+.hero {
+  height: 100vh;
+  min-height: 700px;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+}
+.hero-image-wrap {
+  position: relative;
+  overflow: hidden;
+}
+.hero-image-wrap img {
+  height: 100%;
+  object-position: center;
+  transition: transform 8s ease;
+}
+.hero:hover .hero-image-wrap img { transform: scale(1.03); }
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 120px 72px 80px 72px;
+  background: var(--off-white);
+  position: relative;
+}
+.hero-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--dark-gray);
+  margin-bottom: 40px;
+}
+.hero-quote {
+  font-family: var(--font-serif);
+  font-size: 3.2rem;
+  font-weight: 300;
+  line-height: 1.2;
+  color: var(--ink);
+  margin-bottom: 40px;
+  letter-spacing: 0.01em;
+}
+.hero-quote em {
+  font-style: italic;
+  font-weight: 400;
+}
+.hero-sub {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--dark-gray);
+  line-height: 1.9;
+  max-width: 360px;
+  margin-bottom: 56px;
+}
+.btn-primary {
+  display: inline-block;
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--ink);
+  padding: 14px 0;
+  border-bottom: 1px solid var(--ink);
+  transition: all var(--transition);
+  width: fit-content;
+}
+.btn-primary:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  padding-left: 8px;
+}
+.hero-scroll {
+  position: absolute;
+  bottom: 40px;
+  left: 72px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.55rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--mid-gray);
+}
+.hero-scroll::before {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: var(--mid-gray);
+}
+
+/* ============================================
+   SECTION COMMONS
+============================================ */
+section { padding: 120px 0; }
+.section-label {
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--mid-gray);
+  margin-bottom: 24px;
+}
+.section-title {
+  font-family: var(--font-serif);
+  font-size: 2.8rem;
+  font-weight: 300;
+  line-height: 1.15;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+.section-title em { font-style: italic; }
+.section-intro {
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  color: var(--dark-gray);
+  line-height: 2;
+  max-width: 560px;
+  margin-top: 24px;
+}
+.container { max-width: 1400px; margin: 0 auto; padding: 0 72px; }
+.row-between { display: flex; align-items: flex-start; justify-content: space-between; gap: 60px; }
+
+/* ============================================
+   GALERIES / LIEUX
+============================================ */
+.galleries { background: var(--white); }
+.galleries-grid {
+  margin-top: 72px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+.gallery-card {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+.gallery-card-img {
+  height: 480px;
+  overflow: hidden;
+}
+.gallery-card-img img {
+  transition: transform 0.8s var(--transition);
+}
+.gallery-card:hover .gallery-card-img img { transform: scale(1.06); }
+.gallery-card-info {
+  padding: 28px 0 0;
+}
+.gallery-card-location {
+  font-size: 0.55rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--mid-gray);
+  margin-bottom: 8px;
+}
+.gallery-card-name {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+.gallery-card-count {
+  font-size: 0.7rem;
+  color: var(--dark-gray);
+  margin-top: 6px;
+}
+
+/* ============================================
+   EXPOSITIONS
+============================================ */
+.exhibitions { background: var(--off-white); }
+.expo-list { margin-top: 72px; }
+.expo-item {
+  display: grid;
+  grid-template-columns: 120px 1fr 280px 160px;
+  align-items: center;
+  gap: 40px;
+  padding: 32px 0;
+  border-top: 1px solid var(--light-gray);
+  transition: background var(--transition);
+  cursor: pointer;
+}
+.expo-item:hover { background: rgba(0,0,0,0.02); margin: 0 -20px; padding: 32px 20px; }
+.expo-date {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--dark-gray);
+}
+.expo-title {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  font-weight: 300;
+  letter-spacing: 0.01em;
+}
+.expo-place {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dark-gray);
+}
+.expo-status {
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  border: 1px solid var(--ink);
+  text-align: center;
+  transition: all var(--transition);
+}
+.expo-status.current {
+  background: var(--ink);
+  color: var(--white);
+}
+.expo-item:last-child { border-bottom: 1px solid var(--light-gray); }
+
+/* ============================================
+   NOUVEAUTÉS
+============================================ */
+.nouveautes { background: var(--white); }
+.nouveautes-header { display: flex; justify-content: space-between; align-items: flex-end; }
+
+/* Filter bar */
+.filter-bar {
+  display: flex;
+  gap: 6px;
+  margin-top: 56px;
+  margin-bottom: 48px;
+  flex-wrap: wrap;
+}
+.filter-btn {
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 10px 22px;
+  border: 1px solid var(--mid-gray);
+  color: var(--dark-gray);
+  transition: all var(--transition);
+  cursor: pointer;
+  background: transparent;
+}
+.filter-btn:hover, .filter-btn.active {
+  background: var(--ink);
+  color: var(--white);
+  border-color: var(--ink);
+}
+
+/* Artwork Grid 3 col */
+.artwork-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px 32px;
+}
+.artwork-card {
+  cursor: pointer;
+  transition: opacity var(--transition);
+}
+.artwork-card.hidden { display: none; }
+.artwork-card-img {
+  position: relative;
+  overflow: hidden;
+  background: var(--light-gray);
+}
+.artwork-card-img img {
+  transition: transform 0.7s var(--transition), opacity 0.4s;
+  aspect-ratio: 3/4;
+}
+.artwork-card:hover .artwork-card-img img { transform: scale(1.05); }
+.artwork-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(26,24,21,0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.4s;
+}
+.artwork-card:hover .artwork-card-overlay { background: rgba(26,24,21,0.18); }
+.artwork-overlay-btn {
+  font-size: 0.58rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--white);
+  padding: 12px 24px;
+  border: 1px solid var(--white);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: all 0.3s;
+}
+.artwork-card:hover .artwork-overlay-btn {
+  opacity: 1;
+  transform: translateY(0);
+}
+.artwork-info { padding: 18px 0 0; }
+.artwork-artist {
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mid-gray);
+  margin-bottom: 6px;
+}
+.artwork-title {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 400;
+  font-style: italic;
+  margin-bottom: 6px;
+}
+.artwork-tech {
+  font-size: 0.68rem;
+  color: var(--dark-gray);
+  margin-bottom: 8px;
+}
+.artwork-price {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+
+/* Load more */
+.load-more-wrap { text-align: center; margin-top: 72px; }
+
+/* ============================================
+   DISCIPLINES
+============================================ */
+.disciplines { background: var(--off-white); }
+.disciplines-grid {
+  margin-top: 72px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+}
+.discipline-item {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+.discipline-img { height: 360px; overflow: hidden; }
+.discipline-img img { transition: transform 0.8s var(--transition); }
+.discipline-item:hover .discipline-img img { transform: scale(1.06); }
+.discipline-label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 60px 40px 40px;
+  background: linear-gradient(to top, rgba(26,24,21,0.7), transparent);
+  color: var(--white);
+}
+.discipline-name {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 300;
+  letter-spacing: 0.03em;
+}
+.discipline-count {
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  opacity: 0.7;
+  margin-top: 6px;
+}
+
+/* ============================================
+   SERVICES
+============================================ */
+.services { background: var(--white); }
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 60px;
+  margin-top: 72px;
+}
+.service-card { border-top: 1px solid var(--light-gray); padding-top: 40px; }
+.service-num {
+  font-family: var(--font-serif);
+  font-size: 3rem;
+  font-weight: 300;
+  color: var(--light-gray);
+  margin-bottom: 24px;
+  line-height: 1;
+}
+.service-title {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+  margin-bottom: 20px;
+  letter-spacing: 0.01em;
+}
+.service-desc {
+  font-size: 0.78rem;
+  line-height: 2;
+  color: var(--dark-gray);
+  margin-bottom: 32px;
+}
+.service-link {
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink);
+  border-bottom: 1px solid var(--mid-gray);
+  padding-bottom: 4px;
+  transition: all var(--transition);
+}
+.service-link:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Services CTA banner */
+.services-cta {
+  margin-top: 100px;
+  background: var(--off-white);
+  padding: 80px 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+}
+.services-cta-text {
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  font-weight: 300;
+  max-width: 520px;
+  line-height: 1.3;
+}
+.services-cta-text em { font-style: italic; }
+
+/* ============================================
+   BLOG
+============================================ */
+.blog { background: var(--off-white); }
+.blog-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  margin-top: 72px;
+}
+.blog-featured { grid-row: span 2; }
+.blog-card { position: relative; overflow: hidden; cursor: pointer; }
+.blog-card-img { overflow: hidden; }
+.blog-featured .blog-card-img { height: 640px; }
+.blog-card-img:not(.blog-featured .blog-card-img) { height: 312px; }
+.blog-card-img img { transition: transform 0.7s var(--transition); }
+.blog-card:hover .blog-card-img img { transform: scale(1.05); }
+.blog-card-body { padding: 28px 0 0; }
+.blog-cat {
+  font-size: 0.58rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.blog-title {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.3;
+  margin-bottom: 12px;
+}
+.blog-featured .blog-title { font-size: 2rem; }
+.blog-date {
+  font-size: 0.65rem;
+  color: var(--mid-gray);
+  letter-spacing: 0.1em;
+}
+.blog-excerpt {
+  font-size: 0.75rem;
+  line-height: 1.9;
+  color: var(--dark-gray);
+  margin-top: 16px;
+  max-width: 480px;
+}
+
+/* ============================================
+   HISTOIRE / À PROPOS
+============================================ */
+.histoire { background: var(--white); }
+.histoire-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  align-items: stretch;
+}
+.histoire-img {
+  height: 100%;
+  min-height: 600px;
+  overflow: hidden;
+}
+.histoire-img img {
+  height: 100%;
+  object-fit: cover;
+}
+.histoire-content {
+  padding: 100px 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--off-white);
+}
+.histoire-content .section-title { margin-bottom: 36px; }
+.histoire-text {
+  font-size: 0.82rem;
+  line-height: 2.1;
+  color: var(--dark-gray);
+  margin-bottom: 24px;
+}
+.histoire-text strong { color: var(--ink); font-weight: 500; }
+
+/* ============================================
+   MANIFESTE
+============================================ */
+.manifeste {
+  background: var(--ink);
+  color: var(--white);
+  padding: 160px 0;
+}
+.manifeste .container { max-width: 800px; text-align: center; }
+.manifeste .section-label { color: var(--mid-gray); }
+.manifeste-quote {
+  font-family: var(--font-serif);
+  font-size: 2.8rem;
+  font-weight: 300;
+  line-height: 1.4;
+  margin: 40px 0 56px;
+  letter-spacing: 0.02em;
+}
+.manifeste-quote em { font-style: italic; color: var(--mid-gray); }
+.manifeste-body {
+  font-size: 0.82rem;
+  line-height: 2.2;
+  color: rgba(255,255,255,0.65);
+  margin-bottom: 56px;
+}
+
+/* ============================================
+   BOUTIQUE
+============================================ */
+.boutique { background: var(--off-white); }
+.boutique-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px 32px;
+  margin-top: 72px;
+}
+.shop-card { cursor: pointer; }
+.shop-card-img {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1/1;
+  background: var(--light-gray);
+}
+.shop-card-img img { transition: transform 0.7s var(--transition); }
+.shop-card:hover .shop-card-img img { transform: scale(1.05); }
+.shop-badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: var(--ink);
+  color: var(--white);
+  font-size: 0.55rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+}
+.shop-info { padding: 18px 0 0; }
+.shop-title {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-style: italic;
+  margin-bottom: 6px;
+}
+.shop-dims {
+  font-size: 0.65rem;
+  color: var(--dark-gray);
+  margin-bottom: 10px;
+}
+.shop-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.shop-price { font-size: 0.8rem; font-weight: 500; }
+.shop-add {
+  font-size: 0.55rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  border: 1px solid var(--ink);
+  transition: all var(--transition);
+}
+.shop-add:hover {
+  background: var(--ink);
+  color: var(--white);
+}
+
+/* ============================================
+   CONTACT
+============================================ */
+.contact { background: var(--white); }
+.contact-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 120px;
+  margin-top: 72px;
+}
+.contact-info .section-title { margin-bottom: 32px; }
+.contact-text {
+  font-size: 0.8rem;
+  line-height: 2.1;
+  color: var(--dark-gray);
+  margin-bottom: 40px;
+}
+.contact-details { display: flex; flex-direction: column; gap: 24px; }
+.contact-detail { border-top: 1px solid var(--light-gray); padding-top: 20px; }
+.contact-detail-label {
+  font-size: 0.58rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--mid-gray);
+  margin-bottom: 8px;
+}
+.contact-detail-value {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 400;
+}
+
+/* Form */
+.contact-form { display: flex; flex-direction: column; gap: 32px; }
+.form-group { position: relative; }
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--mid-gray);
+  padding: 14px 0;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--ink);
+  outline: none;
+  transition: border-color var(--transition);
+  appearance: none;
+}
+.form-group textarea { height: 100px; resize: none; }
+.form-group label {
+  position: absolute;
+  top: 14px;
+  left: 0;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--mid-gray);
+  transition: all var(--transition);
+  pointer-events: none;
+}
+.form-group input:focus ~ label,
+.form-group input:not(:placeholder-shown) ~ label,
+.form-group textarea:focus ~ label,
+.form-group textarea:not(:placeholder-shown) ~ label {
+  top: -12px;
+  font-size: 0.55rem;
+  color: var(--accent);
+}
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus { border-color: var(--ink); }
+
+/* Select for objet */
+.form-select-wrap { position: relative; }
+.form-select-wrap::after {
+  content: '↓';
+  position: absolute;
+  right: 0;
+  top: 14px;
+  font-size: 0.7rem;
+  color: var(--mid-gray);
+  pointer-events: none;
+}
+.form-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.form-check input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  border: 1px solid var(--mid-gray);
+  appearance: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  border-radius: 0;
+  position: relative;
+}
+.form-check input[type="checkbox"]:checked::after {
+  content: '✓';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  color: var(--ink);
+}
+.form-check label {
+  position: static;
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  color: var(--dark-gray);
+  text-transform: none;
+  cursor: pointer;
+}
+.btn-submit {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--white);
+  background: var(--ink);
+  padding: 18px 48px;
+  transition: all var(--transition);
+  cursor: pointer;
+  border: 1px solid var(--ink);
+  align-self: flex-start;
+}
+.btn-submit:hover { background: transparent; color: var(--ink); }
+.form-success {
+  display: none;
+  padding: 20px;
+  background: #e8f4e8;
+  font-size: 0.8rem;
+  color: #2d6a2d;
+}
+
+/* ============================================
+   FOOTER
+============================================ */
+footer {
+  background: var(--ink);
+  color: rgba(255,255,255,0.75);
+  padding: 80px 0 40px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 60px;
+  padding-bottom: 60px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.footer-brand .logo { color: var(--white); margin-bottom: 24px; }
+.footer-brand-text {
+  font-size: 0.72rem;
+  line-height: 2;
+  max-width: 300px;
+}
+.footer-col h5 {
+  font-size: 0.58rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 24px;
+}
+.footer-col a {
+  display: block;
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 12px;
+  transition: color var(--transition);
+}
+.footer-col a:hover { color: var(--white); }
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 32px;
+}
+.footer-copy { font-size: 0.65rem; color: rgba(255,255,255,0.35); }
+.footer-livraison {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  color: rgba(255,255,255,0.4);
+}
+.footer-livraison span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ============================================
+   ARTWORK DETAIL MODAL
+============================================ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255,255,255,0.98);
+  z-index: 3000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+  overflow-y: auto;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal-close {
+  position: fixed;
+  top: 28px;
+  right: 48px;
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  cursor: pointer;
+  z-index: 10;
+  color: var(--ink);
+}
+.modal-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+}
+.modal-img-side {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--light-gray);
+}
+.modal-img-side img { height: 100%; object-fit: contain; padding: 80px; }
+.modal-info-side {
+  padding: 120px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.modal-artist {
+  font-size: 0.6rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--mid-gray);
+}
+.modal-title {
+  font-family: var(--font-serif);
+  font-size: 2.8rem;
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.15;
+}
+.modal-meta { display: flex; flex-direction: column; gap: 12px; }
+.modal-meta-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--light-gray);
+  font-size: 0.75rem;
+}
+.modal-meta-row span:first-child {
+  color: var(--dark-gray);
+  letter-spacing: 0.1em;
+}
+.modal-meta-row span:last-child { font-weight: 500; }
+.modal-price {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 400;
+}
+.modal-desc {
+  font-size: 0.78rem;
+  line-height: 2.1;
+  color: var(--dark-gray);
+}
+.modal-actions { display: flex; gap: 16px; margin-top: 8px; }
+.btn-cart {
+  flex: 1;
+  padding: 18px;
+  background: var(--ink);
+  color: var(--white);
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-align: center;
+  transition: all var(--transition);
+  cursor: pointer;
+}
+.btn-cart:hover { background: var(--accent); }
+.btn-rdv {
+  flex: 1;
+  padding: 18px;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-align: center;
+  transition: all var(--transition);
+  cursor: pointer;
+}
+.btn-rdv:hover { background: var(--ink); color: var(--white); }
+.modal-services-section {
+  border-top: 1px solid var(--light-gray);
+  padding-top: 32px;
+}
+.modal-services-title {
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--mid-gray);
+  margin-bottom: 16px;
+}
+.modal-service-list { display: flex; flex-direction: column; gap: 10px; }
+.modal-service-item {
+  font-size: 0.75rem;
+  color: var(--dark-gray);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.modal-service-item::before {
+  content: '';
+  width: 20px;
+  height: 1px;
+  background: var(--mid-gray);
+  flex-shrink: 0;
+}
+
+/* ============================================
+   TOAST NOTIFICATION
+============================================ */
+.toast {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--ink);
+  color: var(--white);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  padding: 16px 32px;
+  opacity: 0;
+  transition: all 0.4s;
+  z-index: 9000;
+  pointer-events: none;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ============================================
+   RESPONSIVE
+============================================ */
+@media (max-width: 1200px) {
+  .nav-center { gap: 20px; }
+  .artwork-grid { gap: 28px 20px; }
+  .boutique-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 1024px) {
+  .container { padding: 0 40px; }
+  header { padding: 0 32px; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-image-wrap { height: 50vh; }
+  .hero-content { padding: 60px 40px; }
+  .hero-quote { font-size: 2.2rem; }
+  .nav-center { display: none; }
+  .artwork-grid { grid-template-columns: repeat(2, 1fr); }
+  .galleries-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .histoire-inner { grid-template-columns: 1fr; }
+  .histoire-img { height: 400px; }
+  .contact-inner { grid-template-columns: 1fr; gap: 60px; }
+  .modal-inner { grid-template-columns: 1fr; }
+  .modal-img-side { position: relative; height: 60vw; }
+}
+@media (max-width: 768px) {
+  section { padding: 80px 0; }
+  .container { padding: 0 24px; }
+  .artwork-grid { grid-template-columns: 1fr 1fr; gap: 20px 12px; }
+  .disciplines-grid { grid-template-columns: 1fr; }
+  .services-grid { grid-template-columns: 1fr; }
+  .blog-grid { grid-template-columns: 1fr; }
+  .expo-item { grid-template-columns: 1fr; gap: 12px; }
+  .boutique-grid { grid-template-columns: 1fr 1fr; }
+  .menu-overlay-inner { padding: 80px 32px 40px; flex-direction: column; gap: 40px; }
+  .menu-main-links a { font-size: 2.5rem; }
+  .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+  .services-cta { flex-direction: column; padding: 60px 40px; }
+}
+@media (max-width: 480px) {
+  .artwork-grid { grid-template-columns: 1fr; }
+  .galleries-grid { grid-template-columns: 1fr; }
+  .boutique-grid { grid-template-columns: 1fr; }
+  .hero-quote { font-size: 1.8rem; }
+}
+
+/* ============================================
+   ANIMATIONS
+============================================ */
+.fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.fade-in-delay-1 { transition-delay: 0.1s; }
+.fade-in-delay-2 { transition-delay: 0.2s; }
+.fade-in-delay-3 { transition-delay: 0.3s; }
+</style>
+</head>
+<body>
+
+<!-- ============================================
+     HEADER
+============================================ -->
+<header id="main-header">
+  <div class="logo">Élise <span>Moreau</span></div>
+  <nav class="nav-center" aria-label="Navigation principale">
+    <a href="#galeries">Galeries</a>
+    <a href="#nouveautes">Œuvres</a>
+    <a href="#disciplines">Disciplines</a>
+    <a href="#boutique">Boutique</a>
+    <a href="#blog">Journal</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="nav-right">
+    <button class="cart-btn" onclick="openCart()" aria-label="Panier">
+      Panier <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <button class="burger" id="burgerBtn" onclick="openMenu()" aria-label="Ouvrir le menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ============================================
+     MENU OVERLAY
+============================================ -->
+<div class="menu-backdrop" id="menuBackdrop" onclick="closeMenu()"></div>
+<div class="menu-overlay" id="menuOverlay" role="dialog" aria-modal="true" aria-label="Menu navigation">
+  <div class="menu-overlay-inner">
+    <div class="menu-left">
+      <nav class="menu-main-links">
+        <a href="#galeries" onclick="closeMenu()">Galeries</a>
+        <a href="#expositions" onclick="closeMenu()">Expositions</a>
+        <a href="#nouveautes" onclick="closeMenu()">Nouveautés</a>
+        <a href="#disciplines" onclick="closeMenu()">Disciplines</a>
+        <a href="#boutique" onclick="closeMenu()">Boutique</a>
+        <a href="#services" onclick="closeMenu()">Services</a>
+        <a href="#blog" onclick="closeMenu()">Journal</a>
+        <a href="#histoire" onclick="closeMenu()">À propos</a>
+        <a href="#contact" onclick="closeMenu()">Contact</a>
+      </nav>
+    </div>
+    <div class="menu-right">
+      <div class="menu-sub">
+        <div class="menu-sub-col">
+          <h4>Disciplines</h4>
+          <a href="#disciplines" onclick="closeMenu()">Peinture</a>
+          <a href="#disciplines" onclick="closeMenu()">Sculpture</a>
+          <a href="#disciplines" onclick="closeMenu()">Photographie</a>
+          <a href="#disciplines" onclick="closeMenu()">Dessin</a>
+          <a href="#disciplines" onclick="closeMenu()">Gravure</a>
+        </div>
+        <div class="menu-sub-col">
+          <h4>Services</h4>
+          <a href="#services" onclick="closeMenu()">Rendez-vous privé</a>
+          <a href="#services" onclick="closeMenu()">Curation sur mesure</a>
+          <a href="#services" onclick="closeMenu()">Conseil en art</a>
+          <a href="#services" onclick="closeMenu()">Architectes & designers</a>
+          <a href="#services" onclick="closeMenu()">Encadrement</a>
+        </div>
+        <div class="menu-sub-col">
+          <h4>Informations</h4>
+          <a href="#contact" onclick="closeMenu()">Atelier — Paris</a>
+          <a href="#contact" onclick="closeMenu()">Livraison mondiale</a>
+          <a href="#blog" onclick="closeMenu()">Journal &amp; Articles</a>
+          <a href="#histoire" onclick="closeMenu()">Manifeste</a>
+        </div>
+      </div>
+      <div class="menu-social">
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+        <a href="#">Pinterest</a>
+      </div>
+    </div>
+  </div>
+  <button class="menu-close" onclick="closeMenu()" aria-label="Fermer le menu">Fermer ✕</button>
+</div>
+
+<!-- ============================================
+     HERO
+============================================ -->
+<section class="hero" id="accueil">
+  <div class="hero-image-wrap">
+    <img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=1200&q=90" alt="Œuvre d'Élise Moreau — abstraction contemporaine">
+  </div>
+  <div class="hero-content">
+    <p class="hero-label">Artiste — Peintre & Sculpteur — Paris</p>
+    <h1 class="hero-quote">L'art naît là où<br><em>la matière rencontre<br>le silence.</em></h1>
+    <p class="hero-sub">Élise Moreau explore les territoires de l'abstraction à travers la peinture, la sculpture et le travail sur papier. Des œuvres qui exaltent les sens et interrogent la beauté.</p>
+    <a href="#nouveautes" class="btn-primary">Découvrir les œuvres</a>
+    <span class="hero-scroll" aria-hidden="true">Défiler pour explorer</span>
+  </div>
+</section>
+
+<!-- ============================================
+     GALERIES / LIEUX
+============================================ -->
+<section class="galleries" id="galeries">
+  <div class="container">
+    <div class="fade-in">
+      <p class="section-label">Nos espaces</p>
+      <h2 class="section-title">Galeries &amp; <em>Lieux d'exposition</em></h2>
+      <p class="section-intro">Découvrez les œuvres d'Élise Moreau dans nos espaces parisiens ou lors de ses expositions itinérantes. Des lieux pensés pour une rencontre intime avec l'art.</p>
+    </div>
+    <div class="galleries-grid" style="margin-top:72px">
+      <div class="gallery-card fade-in fade-in-delay-1">
+        <div class="gallery-card-img">
+          <img src="https://images.unsplash.com/photo-1578926288207-32356a8b2b81?w=800&q=85" alt="Atelier principal Paris">
+        </div>
+        <div class="gallery-card-info">
+          <p class="gallery-card-location">Paris — 6e arrondissement</p>
+          <h3 class="gallery-card-name">Atelier Principal</h3>
+          <p class="gallery-card-count">Sur rendez-vous · Lun–Sam 10h–18h</p>
+        </div>
+      </div>
+      <div class="gallery-card fade-in fade-in-delay-2">
+        <div class="gallery-card-img">
+          <img src="https://images.unsplash.com/photo-1594488506255-00d8d8a59948?w=800&q=85" alt="Espace d'exposition Marais">
+        </div>
+        <div class="gallery-card-info">
+          <p class="gallery-card-location">Paris — Le Marais</p>
+          <h3 class="gallery-card-name">Espace Marais</h3>
+          <p class="gallery-card-count">Ouvert au public · Mar–Dim 11h–19h</p>
+        </div>
+      </div>
+      <div class="gallery-card fade-in fade-in-delay-3">
+        <div class="gallery-card-img">
+          <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=800&q=85" alt="Studio créatif Montmartre">
+        </div>
+        <div class="gallery-card-info">
+          <p class="gallery-card-location">Paris — Montmartre</p>
+          <h3 class="gallery-card-name">Studio Créatif</h3>
+          <p class="gallery-card-count">Visites privées · Sur invitation</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     EXPOSITIONS
+============================================ -->
+<section class="exhibitions" id="expositions">
+  <div class="container">
+    <div class="row-between fade-in">
+      <div>
+        <p class="section-label">Calendrier</p>
+        <h2 class="section-title">Expositions</h2>
+      </div>
+      <a href="#contact" class="btn-primary" style="align-self:flex-end">Toutes les expositions</a>
+    </div>
+    <div class="expo-list fade-in">
+      <div class="expo-item">
+        <div class="expo-date">Mai 2025</div>
+        <div>
+          <h3 class="expo-title">Territoires du Silence</h3>
+        </div>
+        <div class="expo-place">Galerie Espace Marais — Paris</div>
+        <div class="expo-status current">En cours</div>
+      </div>
+      <div class="expo-item">
+        <div class="expo-date">Juil 2025</div>
+        <div>
+          <h3 class="expo-title">Matières Vivantes</h3>
+        </div>
+        <div class="expo-place">Centre d'Art Contemporain — Lyon</div>
+        <div class="expo-status">À venir</div>
+      </div>
+      <div class="expo-item">
+        <div class="expo-date">Sep 2025</div>
+        <div>
+          <h3 class="expo-title">Art Basel — Participation</h3>
+        </div>
+        <div class="expo-place">Messe Basel — Bâle, Suisse</div>
+        <div class="expo-status">À venir</div>
+      </div>
+      <div class="expo-item">
+        <div class="expo-date">Nov 2025</div>
+        <div>
+          <h3 class="expo-title">FIAC — Collectif Abstrait</h3>
+        </div>
+        <div class="expo-place">Grand Palais — Paris</div>
+        <div class="expo-status">À venir</div>
+      </div>
+      <div class="expo-item">
+        <div class="expo-date">Jan 2024</div>
+        <div>
+          <h3 class="expo-title">Formes &amp; Lumières</h3>
+        </div>
+        <div class="expo-place">Musée d'Art Moderne — Bordeaux</div>
+        <div class="expo-status" style="border-color:var(--mid-gray);color:var(--mid-gray)">Passée</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     NOUVEAUTÉS — GALERIE FILTRÉE
+============================================ -->
+<section class="nouveautes" id="nouveautes">
+  <div class="container">
+    <div class="nouveautes-header fade-in">
+      <div>
+        <p class="section-label">Collection</p>
+        <h2 class="section-title">Nouveautés &amp; <em>Œuvres disponibles</em></h2>
+      </div>
+      <a href="#" class="btn-primary" style="align-self:flex-end">Voir toute la collection</a>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar fade-in">
+      <button class="filter-btn active" data-filter="all">Tout</button>
+      <button class="filter-btn" data-filter="peinture">Peinture</button>
+      <button class="filter-btn" data-filter="sculpture">Sculpture</button>
+      <button class="filter-btn" data-filter="photographie">Photographie</button>
+      <button class="filter-btn" data-filter="dessin">Dessin</button>
+      <button class="filter-btn" data-filter="gravure">Gravure</button>
+    </div>
+
+    <div class="artwork-grid" id="artworkGrid">
+      <!-- Artwork cards injected by JS -->
+    </div>
+    <div class="load-more-wrap fade-in">
+      <button class="btn-primary" onclick="loadMore()">Charger plus d'œuvres</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     DISCIPLINES
+============================================ -->
+<section class="disciplines" id="disciplines">
+  <div class="container">
+    <div class="fade-in">
+      <p class="section-label">Médiums</p>
+      <h2 class="section-title">Disciplines <em>&amp; Techniques</em></h2>
+    </div>
+    <div class="disciplines-grid" style="margin-top:72px">
+      <div class="discipline-item fade-in fade-in-delay-1" onclick="filterByCategory('peinture')">
+        <div class="discipline-img">
+          <img src="https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?w=900&q=85" alt="Peinture">
+        </div>
+        <div class="discipline-label">
+          <div class="discipline-name">Peinture</div>
+          <div class="discipline-count">42 œuvres disponibles</div>
+        </div>
+      </div>
+      <div class="discipline-item fade-in fade-in-delay-2" onclick="filterByCategory('sculpture')">
+        <div class="discipline-img">
+          <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=900&q=85" alt="Sculpture">
+        </div>
+        <div class="discipline-label">
+          <div class="discipline-name">Sculpture</div>
+          <div class="discipline-count">18 œuvres disponibles</div>
+        </div>
+      </div>
+      <div class="discipline-item fade-in fade-in-delay-1" onclick="filterByCategory('photographie')">
+        <div class="discipline-img">
+          <img src="https://images.unsplash.com/photo-1606041011872-596597976b25?w=900&q=85" alt="Photographie">
+        </div>
+        <div class="discipline-label">
+          <div class="discipline-name">Photographie</div>
+          <div class="discipline-count">27 œuvres disponibles</div>
+        </div>
+      </div>
+      <div class="discipline-item fade-in fade-in-delay-2" onclick="filterByCategory('dessin')">
+        <div class="discipline-img">
+          <img src="https://images.unsplash.com/photo-1547826039-bfc35e0f1ea8?w=900&q=85" alt="Dessin">
+        </div>
+        <div class="discipline-label">
+          <div class="discipline-name">Dessin &amp; Gravure</div>
+          <div class="discipline-count">35 œuvres disponibles</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     SERVICES
+============================================ -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="fade-in">
+      <p class="section-label">Accompagnement</p>
+      <h2 class="section-title">Nos <em>Services</em></h2>
+      <p class="section-intro">Nous vous accompagnons dans votre relation à l'art, de la découverte à l'acquisition, avec une attention particulière portée à chaque échange.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card fade-in fade-in-delay-1">
+        <div class="service-num">01</div>
+        <h3 class="service-title">Visites privées de l'atelier</h3>
+        <p class="service-desc">Nous vous accueillons en tête-à-tête dans notre atelier parisien pour une découverte personnalisée des œuvres en cours et des pièces disponibles. Une rencontre intime avec l'art dans son contexte de création, guidée par l'artiste elle-même ou un conseiller dédié.</p>
+        <a href="#contact" class="service-link">Prendre rendez-vous</a>
+      </div>
+      <div class="service-card fade-in fade-in-delay-2">
+        <div class="service-num">02</div>
+        <h3 class="service-title">Curation &amp; Conseil artistique</h3>
+        <p class="service-desc">Vous souhaitez constituer une collection cohérente ou acquérir une œuvre qui vous ressemble ? Nous vous accompagnons dans le développement de votre sensibilité artistique et la construction d'un ensemble de pièces qui évoluera avec vous dans le temps.</p>
+        <a href="#contact" class="service-link">En savoir plus</a>
+      </div>
+      <div class="service-card fade-in fade-in-delay-3">
+        <div class="service-num">03</div>
+        <h3 class="service-title">Architectes &amp; Designers</h3>
+        <p class="service-desc">Nous travaillons en étroite collaboration avec les architectes et les décorateurs d'intérieur pour intégrer l'art dans vos projets d'aménagement. Des pièces sur mesure peuvent être créées spécifiquement pour résonner avec l'ADN architectural de votre espace.</p>
+        <a href="#contact" class="service-link">Collaborer</a>
+      </div>
+    </div>
+
+    <div class="services-cta fade-in">
+      <div class="services-cta-text">Laissez-nous vous aider à trouver <em>l'œuvre qui vous appartient.</em></div>
+      <a href="#contact" class="btn-primary">Commencer la conversation</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     BLOG / JOURNAL
+============================================ -->
+<section class="blog" id="blog">
+  <div class="container">
+    <div class="row-between fade-in">
+      <div>
+        <p class="section-label">Réflexions</p>
+        <h2 class="section-title">Journal <em>&amp; Articles</em></h2>
+      </div>
+      <a href="#" class="btn-primary" style="align-self:flex-end">Tous les articles</a>
+    </div>
+    <div class="blog-grid" style="margin-top:72px">
+      <div class="blog-card blog-featured fade-in">
+        <div class="blog-card-img">
+          <img src="https://images.unsplash.com/photo-1571115764595-644a1f56a55c?w=900&q=85" alt="Article principal">
+        </div>
+        <div class="blog-card-body">
+          <p class="blog-cat">Réflexion · Création</p>
+          <h3 class="blog-title">La matière comme langage : comment le bronze parle là où les mots s'arrêtent</h3>
+          <p class="blog-date">15 avril 2025</p>
+          <p class="blog-excerpt">Il existe un moment dans l'atelier où la forme commence à exister indépendamment de l'artiste. Le métal refroidit, la lumière change d'angle, et quelque chose qui n'était pas là quelques instants auparavant émerge dans l'espace. C'est ce moment que je cherche, encore et toujours.</p>
+          <a href="#" class="btn-primary" style="margin-top:24px">Lire l'article</a>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:2px;">
+        <div class="blog-card fade-in fade-in-delay-1">
+          <div class="blog-card-img"><img src="https://images.unsplash.com/photo-1534177616072-ef7dc120449d?w=600&q=80" alt="Art Basel"></div>
+          <div class="blog-card-body">
+            <p class="blog-cat">Exposition</p>
+            <h3 class="blog-title">Retour sur Art Basel 2024 : ce qui m'a bouleversée</h3>
+            <p class="blog-date">3 mars 2025</p>
+          </div>
+        </div>
+        <div class="blog-card fade-in fade-in-delay-2">
+          <div class="blog-card-img"><img src="https://images.unsplash.com/photo-1547826039-bfc35e0f1ea8?w=600&q=80" alt="Atelier"></div>
+          <div class="blog-card-body">
+            <p class="blog-cat">Atelier · Technique</p>
+            <h3 class="blog-title">Les pigments naturels : une pratique ancienne au service d'un art contemporain</h3>
+            <p class="blog-date">18 janvier 2025</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     HISTOIRE / À PROPOS
+============================================ -->
+<section class="histoire" id="histoire">
+  <div class="histoire-inner">
+    <div class="histoire-img">
+      <img src="https://images.unsplash.com/photo-1580136607560-9e1e95dedc14?w=1000&q=85" alt="Élise Moreau dans son atelier">
+    </div>
+    <div class="histoire-content">
+      <p class="section-label">À propos</p>
+      <h2 class="section-title">Une artiste,<br><em>une histoire</em></h2>
+      <p class="histoire-text">
+        Née à Marseille en 1980, <strong>Élise Moreau</strong> se forme aux Beaux-Arts de Paris avant de poursuivre ses études à l'Académie des Arts de Florence. C'est en Italie qu'elle découvre son attachement profond pour la matière brute et la lumière méditerranéenne.
+      </p>
+      <p class="histoire-text">
+        De retour à Paris en 2005, elle installe son atelier dans le 6e arrondissement et développe une pratique pluridisciplinaire qui mêle peinture à l'huile, sculpture en bronze et travaux sur papier. Ses œuvres ont été exposées dans plus de trente pays.
+      </p>
+      <p class="histoire-text">
+        Aujourd'hui représentée par des galeries à Paris, New York et Tokyo, Élise Moreau continue d'explorer les limites du visible et de l'invisible à travers des pièces qui invitent le regard à se poser, à s'attarder, à ressentir.
+      </p>
+      <a href="#contact" class="btn-primary" style="margin-top:16px">Prendre contact</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     MANIFESTE
+============================================ -->
+<section class="manifeste" id="manifeste">
+  <div class="container">
+    <p class="section-label">Manifeste</p>
+    <div class="manifeste-quote">
+      « Je crois en l'art qui <em>dérange doucement,</em> qui bouscule sans blesser,<br>qui pose des questions sans imposer de réponses. »
+    </div>
+    <p class="manifeste-body">
+      L'abstraction n'est pas une fuite du réel. C'est au contraire une plongée plus profonde dans ce qui constitue le réel : la texture des émotions, le poids du temps, la vibration de la lumière sur une surface. Chaque œuvre est une invitation à ralentir dans un monde qui s'accélère.
+      <br><br>
+      Ce que nous cherchons, collectionneurs et artiste, c'est cette rencontre rare entre une œuvre et un regard. Une vibration partagée. Un silence habité. L'art véritable ne se justifie pas — il se ressent.
+    </p>
+    <a href="#contact" class="btn-primary" style="color:var(--white);border-color:var(--white)">Commencer votre collection</a>
+  </div>
+</section>
+
+<!-- ============================================
+     BOUTIQUE EN LIGNE
+============================================ -->
+<section class="boutique" id="boutique">
+  <div class="container">
+    <div class="row-between fade-in">
+      <div>
+        <p class="section-label">Boutique</p>
+        <h2 class="section-title">Œuvres à <em>acquérir</em></h2>
+        <p class="section-intro">Paiement sécurisé · Livraison mondiale assurée · Certificat d'authenticité inclus</p>
+      </div>
+      <a href="#" class="btn-primary" style="align-self:flex-end">Voir toute la boutique</a>
+    </div>
+    <div class="boutique-grid" id="shopGrid">
+      <!-- injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     CONTACT
+============================================ -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="fade-in">
+      <p class="section-label">Nous contacter</p>
+      <h2 class="section-title">Écrivez-<em>nous</em></h2>
+    </div>
+    <div class="contact-inner">
+      <div class="contact-info fade-in">
+        <p class="contact-text">Que vous souhaitiez acquérir une œuvre, organiser une visite privée, collaborer sur un projet d'architecture intérieure ou simplement en apprendre davantage sur le travail d'Élise, nous sommes à votre écoute.</p>
+        <div class="contact-details">
+          <div class="contact-detail">
+            <p class="contact-detail-label">Atelier Paris</p>
+            <p class="contact-detail-value">12 rue de Seine, 75006 Paris</p>
+          </div>
+          <div class="contact-detail">
+            <p class="contact-detail-label">Horaires</p>
+            <p class="contact-detail-value">Lun — Sam · 10h à 18h</p>
+          </div>
+          <div class="contact-detail">
+            <p class="contact-detail-label">Email</p>
+            <p class="contact-detail-value">contact@elisemoreau.fr</p>
+          </div>
+          <div class="contact-detail">
+            <p class="contact-detail-label">Téléphone</p>
+            <p class="contact-detail-value">+33 1 42 60 XX XX</p>
+          </div>
+        </div>
+      </div>
+      <div class="fade-in fade-in-delay-1">
+        <form class="contact-form" id="contactForm" onsubmit="submitForm(event)" novalidate>
+          <div class="form-group">
+            <input type="text" id="nom" name="nom" placeholder=" " required>
+            <label for="nom">Nom complet</label>
+          </div>
+          <div class="form-group">
+            <input type="email" id="email" name="email" placeholder=" " required>
+            <label for="email">Adresse email</label>
+          </div>
+          <div class="form-group">
+            <input type="tel" id="tel" name="tel" placeholder=" ">
+            <label for="tel">Téléphone (optionnel)</label>
+          </div>
+          <div class="form-group form-select-wrap">
+            <select id="objet" name="objet">
+              <option value="">Objet de votre message</option>
+              <option value="achat">Acquisition d'une œuvre</option>
+              <option value="rdv">Prise de rendez-vous</option>
+              <option value="curation">Service de curation</option>
+              <option value="architecture">Projet architectural</option>
+              <option value="presse">Presse & Médias</option>
+              <option value="autre">Autre</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <textarea id="message" name="message" placeholder=" " required></textarea>
+            <label for="message">Votre message</label>
+          </div>
+          <div class="form-check">
+            <input type="checkbox" id="consent" name="consent" required>
+            <label for="consent">J'accepte que mes données soient utilisées pour traiter ma demande conformément à la politique de confidentialité.</label>
+          </div>
+          <button type="submit" class="btn-submit">Envoyer le message</button>
+          <div class="form-success" id="formSuccess">Merci pour votre message. Nous vous répondrons dans les 24 heures.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     FOOTER
+============================================ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">Élise <span>Moreau</span></div>
+        <p class="footer-brand-text">Artiste plasticienne franco-italienne. Peinture, sculpture et travaux sur papier. Atelier à Paris, œuvres exposées internationalement depuis 2005.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Navigation</h5>
+        <a href="#galeries">Galeries</a>
+        <a href="#expositions">Expositions</a>
+        <a href="#nouveautes">Œuvres</a>
+        <a href="#boutique">Boutique</a>
+        <a href="#blog">Journal</a>
+        <a href="#histoire">À propos</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <a href="#services">Visites privées</a>
+        <a href="#services">Conseil artistique</a>
+        <a href="#services">Architectes</a>
+        <a href="#services">Encadrement</a>
+        <a href="#services">Livraison & Installation</a>
+      </div>
+      <div class="footer-col">
+        <h5>Informations</h5>
+        <a href="#">Livraison mondiale assurée</a>
+        <a href="#">Certificat d'authenticité</a>
+        <a href="#">Paiement en 3× sans frais</a>
+        <a href="#">Retours & Conditions</a>
+        <a href="#">Politique de confidentialité</a>
+        <a href="#">Mentions légales</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 Élise Moreau — Tous droits réservés</p>
+      <div class="footer-livraison">
+        <span>📦 Livraison sécurisée monde entier</span>
+        <span>🔒 Paiement 100% sécurisé</span>
+        <span>✉ contact@elisemoreau.fr</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ARTWORK DETAIL MODAL -->
+<div class="modal-overlay" id="artworkModal" role="dialog" aria-modal="true">
+  <button class="modal-close" onclick="closeModal()" aria-label="Fermer">Fermer ✕</button>
+  <div class="modal-inner">
+    <div class="modal-img-side">
+      <img id="modalImg" src="" alt="">
+    </div>
+    <div class="modal-info-side">
+      <p class="modal-artist" id="modalArtist"></p>
+      <h2 class="modal-title" id="modalTitle"></h2>
+      <div class="modal-meta" id="modalMeta"></div>
+      <div class="modal-price" id="modalPrice"></div>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-actions">
+        <button class="btn-cart" onclick="addToCartFromModal()">Ajouter au panier</button>
+        <button class="btn-rdv" onclick="closeModal();document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Prendre rendez-vous</button>
+      </div>
+      <div class="modal-services-section">
+        <p class="modal-services-title">Inclus avec votre acquisition</p>
+        <div class="modal-service-list">
+          <div class="modal-service-item">Certificat d'authenticité signé par l'artiste</div>
+          <div class="modal-service-item">Livraison assurée et sécurisée dans le monde entier</div>
+          <div class="modal-service-item">Encadrement sur mesure disponible</div>
+          <div class="modal-service-item">Service de conseil pour l'accrochage</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================
+     CART DRAWER
+============================================ -->
+<div class="cart-backdrop" id="cartBackdrop"></div>
+
+<aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-label="Votre panier">
+
+  <!-- Header -->
+  <div class="cart-header">
+    <div>
+      <p class="cart-header-label">Votre sélection</p>
+      <h2 class="cart-header-title">Panier</h2>
+    </div>
+    <button class="cart-close-btn" id="cartCloseBtn" aria-label="Fermer le panier">✕</button>
+  </div>
+
+  <!-- Empty state -->
+  <div class="cart-empty" id="cartEmpty">
+    <p class="cart-empty-icon">◯</p>
+    <p class="cart-empty-text">Votre panier est vide</p>
+    <p class="cart-empty-sub">Découvrez nos œuvres disponibles</p>
+    <button class="cart-browse-btn" onclick="Cart.close();document.getElementById('nouveautes').scrollIntoView({behavior:'smooth'})">Explorer la collection</button>
+  </div>
+
+  <!-- Items list -->
+  <div class="cart-body" id="cartBody"></div>
+
+  <!-- Footer -->
+  <div class="cart-footer" id="cartFooter">
+    <div class="cart-summary">
+      <div class="cart-summary-row">
+        <span>Sous-total</span>
+        <span id="cartTotal">0,00 €</span>
+      </div>
+      <div class="cart-summary-row cart-summary-note">
+        <span>Livraison &amp; installation</span>
+        <span>Sur devis</span>
+      </div>
+      <div class="cart-summary-row cart-summary-note">
+        <span>Certificat d'authenticité</span>
+        <span>Inclus</span>
+      </div>
+    </div>
+    <button class="cart-checkout-btn" id="cartCheckoutBtn">
+      Passer la commande
+      <span class="cart-checkout-arrow">→</span>
+    </button>
+    <button class="cart-clear-btn" id="cartClearBtn">Vider le panier</button>
+  </div>
+
+</aside>
+
+<!-- CSS du panier (inline pour portabilité) -->
+<style>
+/* ============================================
+   CART BACKDROP
+============================================ */
+.cart-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 24, 21, 0.35);
+  z-index: 3500;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+.cart-backdrop.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ============================================
+   CART DRAWER
+============================================ */
+.cart-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 460px;
+  max-width: 100vw;
+  height: 100%;
+  background: var(--white);
+  z-index: 3600;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  box-shadow: -8px 0 60px rgba(0,0,0,0.12);
+}
+.cart-drawer.open {
+  transform: translateX(0);
+}
+
+/* ============================================
+   HEADER
+============================================ */
+.cart-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 40px 36px 28px;
+  border-bottom: 1px solid var(--light-gray);
+  flex-shrink: 0;
+}
+.cart-header-label {
+  font-size: 0.58rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--mid-gray);
+  margin-bottom: 6px;
+}
+.cart-header-title {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+}
+.cart-close-btn {
+  background: none;
+  border: none;
+  font-size: 0.85rem;
+  color: var(--dark-gray);
+  cursor: pointer;
+  padding: 4px;
+  margin-top: 4px;
+  transition: color var(--transition);
+  line-height: 1;
+}
+.cart-close-btn:hover { color: var(--ink); }
+
+/* ============================================
+   EMPTY STATE
+============================================ */
+.cart-empty {
+  flex: 1;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 60px 36px;
+  text-align: center;
+}
+.cart-empty-icon {
+  font-size: 2.5rem;
+  color: var(--light-gray);
+  margin-bottom: 8px;
+}
+.cart-empty-text {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 300;
+  color: var(--ink);
+}
+.cart-empty-sub {
+  font-size: 0.72rem;
+  color: var(--dark-gray);
+  letter-spacing: 0.06em;
+}
+.cart-browse-btn {
+  margin-top: 16px;
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 14px 28px;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all var(--transition);
+  font-family: var(--font-sans);
+}
+.cart-browse-btn:hover { background: var(--ink); color: var(--white); }
+
+/* ============================================
+   BODY — ITEMS LIST
+============================================ */
+.cart-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 36px;
+  scroll-behavior: smooth;
+}
+.cart-body::-webkit-scrollbar { width: 2px; }
+.cart-body::-webkit-scrollbar-thumb { background: var(--mid-gray); }
+
+/* Item row */
+.cart-item {
+  display: grid;
+  grid-template-columns: 80px 1fr auto;
+  gap: 16px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--light-gray);
+  align-items: start;
+}
+.cart-item:first-child { padding-top: 28px; }
+
+.cart-item-img {
+  width: 80px;
+  height: 80px;
+  overflow: hidden;
+  background: var(--light-gray);
+  flex-shrink: 0;
+}
+.cart-item-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cart-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.cart-item-title {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cart-item-meta {
+  font-size: 0.62rem;
+  color: var(--mid-gray);
+  letter-spacing: 0.06em;
+}
+.cart-item-price {
+  font-size: 0.78rem;
+  color: var(--dark-gray);
+  margin-top: 4px;
+}
+
+/* Quantity controls */
+.cart-qty {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-top: 12px;
+  border: 1px solid var(--light-gray);
+  width: fit-content;
+}
+.cart-qty-btn {
+  width: 30px;
+  height: 30px;
+  background: transparent;
+  border: none;
+  font-size: 1rem;
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--transition);
+  font-family: var(--font-sans);
+}
+.cart-qty-btn:hover { background: var(--off-white); }
+.cart-qty-num {
+  width: 32px;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 500;
+  border-left: 1px solid var(--light-gray);
+  border-right: 1px solid var(--light-gray);
+  line-height: 30px;
+}
+
+/* Right side of item: subtotal + remove */
+.cart-item-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  padding-top: 2px;
+  flex-shrink: 0;
+}
+.cart-item-subtotal {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.cart-remove {
+  background: none;
+  border: none;
+  font-size: 0.65rem;
+  color: var(--mid-gray);
+  cursor: pointer;
+  padding: 2px 4px;
+  transition: color var(--transition);
+  line-height: 1;
+}
+.cart-remove:hover { color: #c0392b; }
+
+/* ============================================
+   FOOTER
+============================================ */
+.cart-footer {
+  flex-shrink: 0;
+  padding: 24px 36px 36px;
+  border-top: 1px solid var(--light-gray);
+  display: none;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cart-summary { display: flex; flex-direction: column; gap: 10px; }
+.cart-summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+  color: var(--ink);
+}
+.cart-summary-row span:last-child { font-weight: 600; }
+.cart-summary-note { color: var(--dark-gray); }
+.cart-summary-note span:last-child { font-weight: 400; font-style: italic; }
+
+.cart-checkout-btn {
+  width: 100%;
+  padding: 18px 24px;
+  background: var(--ink);
+  color: var(--white);
+  border: none;
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  transition: background var(--transition);
+  margin-top: 4px;
+}
+.cart-checkout-btn:hover { background: var(--accent); }
+.cart-checkout-arrow {
+  font-size: 1rem;
+  transition: transform var(--transition);
+}
+.cart-checkout-btn:hover .cart-checkout-arrow { transform: translateX(4px); }
+
+.cart-clear-btn {
+  background: none;
+  border: none;
+  font-family: var(--font-sans);
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mid-gray);
+  cursor: pointer;
+  text-align: center;
+  padding: 4px;
+  transition: color var(--transition);
+}
+.cart-clear-btn:hover { color: #c0392b; }
+
+@media (max-width: 500px) {
+  .cart-drawer { width: 100vw; }
+  .cart-header, .cart-body, .cart-footer { padding-left: 20px; padding-right: 20px; }
+}
+</style>
+
+<!-- Toast notification -->
+<div class="toast" id="toast"></div>
+
+<!-- ============================================
+     JAVASCRIPT
+============================================ -->
+<script src="cart.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
